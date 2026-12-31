@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" role="img" aria-label="Ilustración kawaii de un sobre con corazón y un moño rosado">
+  <defs>
+    <linearGradient id="bgG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFE6F0"/>
+      <stop offset="100%" stop-color="#F3E8FF"/>
+    </linearGradient>
+    <linearGradient id="envG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF9FC"/>
+      <stop offset="100%" stop-color="#FFD7E6"/>
+    </linearGradient>
+    <linearGradient id="bowG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FF9FC2"/>
+      <stop offset="100%" stop-color="#F47BAA"/>
+    </linearGradient>
+    <filter id="soft" x="-10%" y="-10%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#C94F83" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <!-- background blob -->
+  <g>
+    <path d="M210 40c60 0 118 28 145 78 28 52 20 120-18 168-38 48-100 78-160 70-62-8-118-54-138-112-20-60-4-130 42-170 34-30 82-34 129-34z" fill="url(#bgG)"/>
+    <!-- sparkles -->
+    <g fill="#F7A9C4" opacity="0.9">
+      <path d="M78 110l6 12 12 6-12 6-6 12-6-12-12-6 12-6z"/>
+      <path d="M332 120l5 10 10 5-10 5-5 10-5-10-10-5 10-5z" fill="#D7C4FF"/>
+      <path d="M320 300l6 12 12 6-12 6-6 12-6-12-12-6 12-6z"/>
+      <path d="M95 315l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="#D7C4FF"/>
+    </g>
+    <!-- floating hearts -->
+    <g opacity="0.85">
+      <path d="M120 88c0-10 14-14 20-4 6-10 20-6 20 4 0 14-20 26-20 26s-20-12-20-26z" fill="#FFB7CF"/>
+      <path d="M300 78c0-8 11-11 16-3 5-8 16-5 16 3 0 11-16 21-16 21s-16-10-16-21z" fill="#F7A9C4"/>
+      <path d="M70 240c0-7 10-10 14-3 4-7 14-4 14 3 0 10-14 18-14 18s-14-8-14-18z" fill="#E8D9FF"/>
+      <path d="M340 240c0-7 10-10 14-3 4-7 14-4 14 3 0 10-14 18-14 18s-14-8-14-18z" fill="#FFB7CF"/>
+    </g>
+
+    <!-- envelope -->
+    <g filter="url(#soft)">
+      <rect x="95" y="170" width="230" height="150" rx="18" fill="url(#envG)" stroke="#F2C9D9" stroke-width="2.5"/>
+      <!-- envelope flap -->
+      <path d="M95 188c0-10 8-18 18-18h194c10 0 18 8 18 18l-106 78c-6 4-14 4-20 0L95 188z" fill="#FFEAF2" stroke="#F2C9D9" stroke-width="2.5" stroke-linejoin="round"/>
+      <!-- inner letter -->
+      <rect x="130" y="145" width="160" height="110" rx="10" fill="#FFFFFF" stroke="#F3D7E3" stroke-width="2"/>
+      <path d="M150 170h90M150 186h120M150 202h105" stroke="#F0C9D8" stroke-width="3" stroke-linecap="round"/>
+      <!-- heart seal -->
+      <path d="M210 270c-2 0-24-14-24-32 0-12 16-18 24-6 8-12 24-6 24 6 0 18-22 32-24 32z" fill="#F47BAA"/>
+      <path d="M204 250c0-5 6-7 9-2 3-5 9-3 9 2 0 6-9 11-9 11s-9-5-9-11z" fill="#FFBED3" opacity="0.9"/>
+    </g>
+
+    <!-- bow on top -->
+    <g filter="url(#soft)">
+      <path d="M210 132c-10-18-44-30-58-18-12 10-10 34 6 44 14 8 38 0 52-16" fill="url(#bowG)" stroke="#E86A9A" stroke-width="2"/>
+      <path d="M210 132c10-18 44-30 58-18 12 10 10 34-6 44-14 8-38 0-52-16" fill="url(#bowG)" stroke="#E86A9A" stroke-width="2"/>
+      <ellipse cx="210" cy="136" rx="14" ry="12" fill="#FF8FB8" stroke="#E86A9A" stroke-width="2"/>
+      <path d="M202 146c-8 14-14 28-14 38 0 4 10 6 14 0 4-8 8-22 10-34" fill="#F47BAA" stroke="#E86A9A" stroke-width="2"/>
+      <path d="M218 146c8 14 14 28 14 38 0 4-10 6-14 0-4-8-8-22-10-34" fill="#F47BAA" stroke="#E86A9A" stroke-width="2"/>
+      <circle cx="206" cy="132" r="3" fill="#FFD7E8"/>
+    </g>
+
+    <!-- cute face sparkles near seal -->
+    <g fill="#F7B6CC">
+      <circle cx="160" cy="285" r="4"/>
+      <circle cx="260" cy="285" r="4"/>
+    </g>
+  </g>
+</svg>
