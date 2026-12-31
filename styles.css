@@ -1244,3 +1244,12 @@ ul { margin: 0; padding: 0; list-style: none; }
 .export-output { min-height: 180px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.78rem; line-height: 1.6; white-space: pre; }
 @media (min-width: 700px) { .admin-grid { grid-template-columns: repeat(2, 1fr); } .field-full { grid-column: 1 / -1; } }
 @media (max-width: 560px) { .admin-item { flex-direction: column; } .admin-item-actions { width: 100%; } }
+
+/* Sync box */
+.sync-box { margin-bottom: 16px; padding: 16px 18px; }
+.sync-title { margin: 0 0 6px; color: #5C3E50; font-size: 0.95rem; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.sync-status { font-size: 0.72rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: #F7EEF3; color: #A07A8A; }
+.sync-text { margin: 0 0 10px; color: var(--ink-soft); font-size: 0.86rem; line-height: 1.7; }
+.sync-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.sync-row .input { flex: 1 1 220px; }
+@media (max-width: 560px) { .sync-row { flex-direction: column; } .sync-row .btn-secondary { width: 100%; } }

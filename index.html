@@ -267,8 +267,18 @@
           <p><strong>Importante:</strong> lo que guardes aquí se queda en este navegador. Para que quede fijo en la web publicada (GitHub Pages), usa “Exportar contenido” y reemplaza los archivos en <code>content/</code>. Este panel no es visible en el menú.</p>
         </div>
 
+                <div class="sync-box card-soft" id="syncBox">
+          <p class="sync-title"><strong>Sincronización</strong> <span id="syncStatus" class="sync-status">local</span></p>
+          <p class="sync-text">Para que lo que guardes se vea en todos los dispositivos, configura Supabase en <code>content/settings.js</code> y pon aquí tu PIN de propietario (solo tú).</p>
+          <div class="sync-row">
+            <input id="ownerPinInput" class="input" type="password" placeholder="PIN de propietario (solo en tu dispositivo)" autocomplete="off">
+            <button type="button" class="btn-secondary btn-small" id="btnSavePin">Guardar PIN</button>
+          </div>
+        </div>
+
         <div class="admin-tabs" role="tablist" aria-label="Tipo de contenido">
-          <button class="admin-tab active" data-admin-tab="poemas" type="button" role="tab" aria-selected="true">Poemas</button>
+          <button class="admin-tab active" data-admin-tab="inicio" type="button" role="tab" aria-selected="true">Inicio</button>
+          <button class="admin-tab" data-admin-tab="poemas" type="button" role="tab" aria-selected="false">Poemas</button>
           <button class="admin-tab" data-admin-tab="dedicatorias" type="button" role="tab" aria-selected="false">Dedicatorias</button>
           <button class="admin-tab" data-admin-tab="recuerdos" type="button" role="tab" aria-selected="false">Recuerdos</button>
           <button class="admin-tab" data-admin-tab="historia" type="button" role="tab" aria-selected="false">Historia</button>
@@ -370,6 +380,7 @@
 
   <div id="shareToast" class="share-toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <!-- Datos (editables por el propietario) -->
   <script src="content/settings.js"></script>
   <script src="content/poems.js"></script>

@@ -1,4 +1,4 @@
-// Configuración general del sitio.
+﻿// Configuración general del sitio.
 // Edita este archivo para personalizar los textos principales.
 // IMPORTANTE: no guardes contraseñas ni claves privadas aquí.
 
@@ -24,4 +24,14 @@ window.SITE_SETTINGS = {
   musicTitle: "Música ambiental",
   // Mensaje de la sección sorpresa
   surpriseIntro: "Hay pequeñas sorpresas guardadas con mucho cariño.",
+
+  // --- SINCRONIZACIÓN ENTRE DISPOSITIVOS (opcional pero recomendado) ---
+  // Para que los cambios que guardes se vean en TODOS los dispositivos:
+  // 1) Crea un proyecto en https://supabase.com
+  // 2) Ejecuta el SQL del README.md para crear la tabla y la función.
+  // 3) Pega aquí tu URL y tu anon/public key (son públicas, está bien).
+  // 4) En la página, abre "Gestionar contenido" y define un PIN de propietario (se guarda solo en tu dispositivo).
+  //    Ese PIN debe coincidir con el que pongas en el SQL (OWNER_PIN).
+  supabaseUrl: "",
+  supabaseAnonKey: ""
 };
