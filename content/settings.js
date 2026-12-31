@@ -32,6 +32,6 @@ window.SITE_SETTINGS = {
   // 3) Pega aquí tu URL y tu anon/public key (son públicas, está bien).
   // 4) En la página, abre "Gestionar contenido" y define un PIN de propietario (se guarda solo en tu dispositivo).
   //    Ese PIN debe coincidir con el que pongas en el SQL (OWNER_PIN).
-  supabaseUrl: "",
-  supabaseAnonKey: ""
+  supabaseUrl: "https://vebtrprsxcfitsjvdqcn.supabase.co",
+  supabaseAnonKey: "sb_publishable_nIIM-54pSuMUecJoMrnA7g_ZTebhz5v"
 };
