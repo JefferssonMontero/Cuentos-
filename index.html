@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
@@ -254,11 +254,86 @@
         <div id="surprisesList" class="surprises-grid"></div>
       </section>
 
+      <!-- GESTIONAR (solo propietario, acceso discreto) -->
+      <section id="view-gestionar" class="view" aria-label="Gestionar contenido">
+        <div class="section-head">
+          <p class="eyebrow">solo para mí</p>
+          <h2 class="page-title">Gestionar contenido</h2>
+          <p class="page-lead">Aquí puedes escribir y guardar nuevos poemas, dedicatorias, recuerdos, momentos y sorpresas. Esto se guarda en este dispositivo/navegador (no es público para quien solo visita el enlace, a menos que compartas este mismo dispositivo).</p>
+        </div>
+
+        <div class="admin-note card-soft">
+          <span class="note-decor" aria-hidden="true">♡</span>
+          <p><strong>Importante:</strong> lo que guardes aquí se queda en este navegador. Para que quede fijo en la web publicada (GitHub Pages), usa “Exportar contenido” y reemplaza los archivos en <code>content/</code>. Este panel no es visible en el menú.</p>
+        </div>
+
+        <div class="admin-tabs" role="tablist" aria-label="Tipo de contenido">
+          <button class="admin-tab active" data-admin-tab="poemas" type="button" role="tab" aria-selected="true">Poemas</button>
+          <button class="admin-tab" data-admin-tab="dedicatorias" type="button" role="tab" aria-selected="false">Dedicatorias</button>
+          <button class="admin-tab" data-admin-tab="recuerdos" type="button" role="tab" aria-selected="false">Recuerdos</button>
+          <button class="admin-tab" data-admin-tab="historia" type="button" role="tab" aria-selected="false">Historia</button>
+          <button class="admin-tab" data-admin-tab="sorpresas" type="button" role="tab" aria-selected="false">Sorpresas</button>
+        </div>
+
+        <div class="admin-panel">
+          <form id="adminForm" class="admin-form" autocomplete="off">
+            <input type="hidden" id="adminEditId">
+            <div class="admin-grid">
+              <label class="field" id="field-title">
+                <span>Título</span>
+                <input id="adminTitle" class="input" type="text" placeholder="Título">
+              </label>
+              <label class="field" id="field-date">
+                <span>Fecha</span>
+                <input id="adminDate" class="input" type="date">
+              </label>
+              <label class="field" id="field-category">
+                <span>Categoría</span>
+                <input id="adminCategory" class="input" type="text" placeholder="Ej: Amor, Gratitud...">
+              </label>
+              <label class="field field-full" id="field-image">
+                <span>Imagen (opcional, ruta en assets/)</span>
+                <input id="adminImage" class="input" type="text" placeholder="Ej: assets/recuerdo-1.jpg">
+              </label>
+              <label class="field field-full" id="field-text">
+                <span id="adminTextLabel">Texto</span>
+                <textarea id="adminText" class="input textarea" rows="7" placeholder="Escribe aquí..."></textarea>
+              </label>
+            </div>
+            <div class="admin-actions">
+              <button type="submit" class="btn-primary btn-small" id="adminSaveBtn"><span>Guardar</span></button>
+              <button type="button" class="btn-secondary btn-small" id="adminCancelBtn" hidden>Cancelar edición</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-list-wrap">
+          <div class="admin-list-head">
+            <h3 class="admin-list-title">Guardados</h3>
+            <div class="admin-list-tools">
+              <button type="button" class="btn-secondary btn-small" id="btnExportContent">Exportar contenido</button>
+              <button type="button" class="btn-secondary btn-small danger-soft" id="btnResetLocal">Borrar cambios locales</button>
+            </div>
+          </div>
+          <p class="admin-list-hint" id="adminListHint">Los elementos que agregues aparecerán aquí.</p>
+          <div id="adminItemsList" class="admin-items"></div>
+        </div>
+
+        <details class="admin-export" id="exportBox">
+          <summary>Ver contenido exportado (para pegar en /content)</summary>
+          <p class="admin-export-help">Copia el bloque del archivo que corresponda y pégalo en <code>content/</code> para que quede publicado en la web.</p>
+          <div class="export-block">
+            <div class="export-block-head"><strong id="exportFileName">poems.js</strong><button type="button" class="btn-secondary btn-small" id="btnCopyExport">Copiar</button></div>
+            <textarea id="exportOutput" class="input textarea export-output" rows="10" readonly></textarea>
+          </div>
+        </details>
+      </section>
     </main>
 
     <footer class="footer">
       <p class="footer-brand">Ik<span class="brand-heart" aria-hidden="true">♡</span>gai</p>
       <p id="footerNote" class="footer-note">Hecho con amor, para ti ♡</p>
+      <p class="footer-admin"><button type="button" class="footer-admin-link" id="btnOpenAdmin">Gestionar contenido</button></p>
     </footer>
 
     <!-- Navegación inferior (móvil) -->

@@ -10,11 +10,40 @@
 
   // ---------- Datos (cargados desde /content/*.js) ----------
   const SETTINGS = window.SITE_SETTINGS || {};
-  const POEMS = Array.isArray(window.POEMS) ? window.POEMS : [];
-  const DEDICATIONS = Array.isArray(window.DEDICATIONS) ? window.DEDICATIONS : [];
-  const MEMORIES = Array.isArray(window.MEMORIES) ? window.MEMORIES : [];
-  const TIMELINE = Array.isArray(window.TIMELINE) ? window.TIMELINE : [];
-  const SURPRISES = Array.isArray(window.SURPRISES) ? window.SURPRISES : [];
+  const DEFAULT_CONTENT = {
+    poemas: Array.isArray(window.POEMS) ? window.POEMS : [],
+    dedicatorias: Array.isArray(window.DEDICATIONS) ? window.DEDICATIONS : [],
+    recuerdos: Array.isArray(window.MEMORIES) ? window.MEMORIES : [],
+    historia: Array.isArray(window.TIMELINE) ? window.TIMELINE : [],
+    sorpresas: Array.isArray(window.SURPRISES) ? window.SURPRISES : [],
+  };
+  const CONTENT_KEY = "ikigai_content_v1";
+  function loadLocalContent() {
+    try {
+      const raw = localStorage.getItem(CONTENT_KEY);
+      if (!raw) return null;
+      const obj = JSON.parse(raw);
+      if (!obj || typeof obj !== "object") return null;
+      return obj;
+    } catch (_) { return null; }
+  }
+  function saveLocalContent() {
+    try { localStorage.setItem(CONTENT_KEY, JSON.stringify(CONTENT)); } catch (_) {}
+  }
+  function cloneArr(arr) { return JSON.parse(JSON.stringify(arr || [])); }
+  const localContent = loadLocalContent();
+  const CONTENT = {
+    poemas: Array.isArray(localContent && localContent.poemas) ? localContent.poemas : cloneArr(DEFAULT_CONTENT.poemas),
+    dedicatorias: Array.isArray(localContent && localContent.dedicatorias) ? localContent.dedicatorias : cloneArr(DEFAULT_CONTENT.dedicatorias),
+    recuerdos: Array.isArray(localContent && localContent.recuerdos) ? localContent.recuerdos : cloneArr(DEFAULT_CONTENT.recuerdos),
+    historia: Array.isArray(localContent && localContent.historia) ? localContent.historia : cloneArr(DEFAULT_CONTENT.historia),
+    sorpresas: Array.isArray(localContent && localContent.sorpresas) ? localContent.sorpresas : cloneArr(DEFAULT_CONTENT.sorpresas),
+  };
+  let POEMS = CONTENT.poemas;
+  let DEDICATIONS = CONTENT.dedicatorias;
+  let MEMORIES = CONTENT.recuerdos;
+  let TIMELINE = CONTENT.historia;
+  let SURPRISES = CONTENT.sorpresas;
 
   // ---------- Helpers ----------
   const $ = (id) => document.getElementById(id);
@@ -202,6 +231,7 @@
     historia: "view-historia",
     favoritos: "view-favoritos",
     sorpresa: "view-sorpresa",
+    gestionar: "view-gestionar",
   };
 
   function showApp() {
@@ -548,6 +578,183 @@
       );
     }).join("");
   }
+  // ---------- Admin (gestión local en este dispositivo) ----------
+  let adminTab = 'poemas';
+  const ADMIN_META = {
+    poemas: { label: 'Poema', file: 'poems.js', global: 'POEMS', fields: ['title','date','category','image','text'] },
+    dedicatorias: { label: 'Dedicatoria', file: 'dedications.js', global: 'DEDICATIONS', fields: ['date','text'] },
+    recuerdos: { label: 'Recuerdo', file: 'memories.js', global: 'MEMORIES', fields: ['title','date','image','text'] },
+    historia: { label: 'Momento', file: 'timeline.js', global: 'TIMELINE', fields: ['title','date','text'] },
+    sorpresas: { label: 'Sorpresa', file: 'surprises.js', global: 'SURPRISES', fields: ['title','text'] },
+  };
+
+  function getAdminList() { return CONTENT[adminTab]; }
+  function setAdminList(arr) { CONTENT[adminTab] = arr;
+    POEMS = CONTENT.poemas; DEDICATIONS = CONTENT.dedicatorias; MEMORIES = CONTENT.recuerdos; TIMELINE = CONTENT.historia; SURPRISES = CONTENT.sorpresas;
+  }
+  function genId(prefix) { return prefix + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,7); }
+
+  function updateAdminFormVisibility() {
+    const meta = ADMIN_META[adminTab];
+    const show = (id, on) => { const el = document.getElementById(id); if (el) el.style.display = on ? '' : 'none'; };
+    show('field-title', meta.fields.includes('title'));
+    show('field-date', meta.fields.includes('date'));
+    show('field-category', meta.fields.includes('category'));
+    show('field-image', meta.fields.includes('image'));
+    show('field-text', meta.fields.includes('text'));
+    const tl = document.getElementById('adminTextLabel');
+    if (tl) tl.textContent = (adminTab === 'dedicatorias' || adminTab === 'sorpresas') ? 'Mensaje' : (adminTab === 'recuerdos' ? 'Descripción' : 'Texto');
+    const hint = document.getElementById('adminListHint');
+    if (hint) hint.textContent = 'Elementos de ' + adminTab + '. Puedes editar o eliminar los que tú agregaste/guardes aquí.';
+  }
+
+  function clearAdminForm() {
+    ['adminEditId','adminTitle','adminDate','adminCategory','adminImage','adminText'].forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
+    const cancel = document.getElementById('adminCancelBtn'); if (cancel) cancel.hidden = true;
+    const save = document.getElementById('adminSaveBtn'); if (save) save.innerHTML = '<span>Guardar</span>';
+  }
+
+  function readAdminForm() {
+    const v = id => (document.getElementById(id)?.value || '').trim();
+    const base = { id: v('adminEditId') || genId(adminTab.slice(0,3)) };
+    if (adminTab === 'poemas') return Object.assign(base, { title:v('adminTitle'), date:v('adminDate'), category:v('adminCategory')||'Sin categoría', image:v('adminImage'), text: (document.getElementById('adminText')?.value || '').trim() });
+    if (adminTab === 'dedicatorias') return Object.assign(base, { date:v('adminDate'), text:(document.getElementById('adminText')?.value || '').trim() });
+    if (adminTab === 'recuerdos') return Object.assign(base, { title:v('adminTitle'), date:v('adminDate'), description:(document.getElementById('adminText')?.value || '').trim(), image:v('adminImage') });
+    if (adminTab === 'historia') return Object.assign(base, { date:v('adminDate'), title:v('adminTitle'), text:(document.getElementById('adminText')?.value || '').trim() });
+    if (adminTab === 'sorpresas') return Object.assign(base, { title:v('adminTitle'), text:(document.getElementById('adminText')?.value || '').trim() });
+    return base;
+  }
+
+  function fillAdminForm(item) {
+    const set = (id,val) => { const el=document.getElementById(id); if(el) el.value = val || ''; };
+    set('adminEditId', item.id);
+    set('adminTitle', item.title);
+    set('adminDate', item.date);
+    set('adminCategory', item.category);
+    set('adminImage', item.image);
+    set('adminText', item.text || item.description || '');
+    const cancel = document.getElementById('adminCancelBtn'); if (cancel) cancel.hidden = false;
+    const save = document.getElementById('adminSaveBtn'); if (save) save.innerHTML = '<span>Actualizar</span>';
+    document.getElementById('adminForm')?.scrollIntoView({behavior: prefersReducedMotion() ? 'auto':'smooth', block:'start'});
+  }
+
+  function renderAllContent() {
+    renderCategoryFilter();
+    renderPoemsList();
+    renderDedications();
+    renderMemories();
+    renderTimeline();
+    renderSurprises();
+    renderFavorites();
+    renderAdminList();
+    syncFavButton();
+  }
+
+  function renderAdminList() {
+    const list = document.getElementById('adminItemsList');
+    if (!list) return;
+    const arr = getAdminList();
+    if (!arr.length) { list.innerHTML = '<p class="empty-state">No hay elementos todavía.</p>'; return; }
+    list.innerHTML = arr.map((item, idx) => {
+      const title = escapeHTML(item.title || item.text || item.description || ('Elemento ' + (idx+1)));
+      const meta = escapeHTML([item.date ? formatDate(item.date) : '', item.category || ''].filter(Boolean).join(' · '));
+      const preview = escapeHTML(String(item.text || item.description || '').slice(0, 110));
+      return '<div class="admin-item">' +
+        '<div class="admin-item-body">' +
+          '<p class="admin-item-title">' + title + '</p>' +
+          (meta ? '<p class="admin-item-meta">' + meta + '</p>' : '') +
+          (preview ? '<p class="admin-item-preview">' + preview + (String(item.text||item.description||'').length>110?'…':'') + '</p>' : '') +
+        '</div>' +
+        '<div class="admin-item-actions">' +
+          '<button type="button" class="mini-btn" data-admin-edit="' + idx + '">Editar</button>' +
+          '<button type="button" class="mini-btn danger" data-admin-del="' + idx + '">Eliminar</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function exportCurrentContent() {
+    const meta = ADMIN_META[adminTab];
+    const arr = getAdminList();
+    const name = meta.global;
+    const body = 'window.' + name + ' = ' + JSON.stringify(arr, null, 2) + ';' + "\n";
+    const out = document.getElementById('exportOutput');
+    const fn = document.getElementById('exportFileName');
+    if (fn) fn.textContent = meta.file;
+    if (out) out.value = body;
+    const box = document.getElementById('exportBox'); if (box) box.open = true;
+  }
+
+  function handleAdminSubmit(e) {
+    e.preventDefault();
+    const item = readAdminForm();
+    // validación mínima
+    const textLike = (item.text || item.description || '').trim();
+    if (adminTab === 'poemas' && (!item.title || !textLike)) { showToast('Escribe título y texto del poema'); return; }
+    if ((adminTab === 'dedicatorias' || adminTab === 'sorpresas') && !textLike) { showToast('Escribe el mensaje'); return; }
+    if (adminTab === 'recuerdos' && (!item.title && !textLike && !item.image)) { showToast('Agrega al menos un título, descripción o imagen'); return; }
+    if (adminTab === 'historia' && (!item.title && !textLike)) { showToast('Agrega un título o texto'); return; }
+
+    const arr = getAdminList();
+    const editId = document.getElementById('adminEditId')?.value;
+    const idx = editId ? arr.findIndex(x => x.id === editId) : -1;
+    if (idx >= 0) arr[idx] = item; else arr.unshift(item);
+    setAdminList(arr);
+    saveLocalContent();
+    clearAdminForm();
+    renderAllContent();
+    showToast(idx >= 0 ? 'Actualizado ♡' : 'Guardado ♡');
+  }
+
+  function bindAdmin() {
+    qsa('.admin-tab[data-admin-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        adminTab = btn.getAttribute('data-admin-tab') || 'poemas';
+        qsa('.admin-tab[data-admin-tab]').forEach(b => { b.classList.toggle('active', b===btn); b.setAttribute('aria-selected', b===btn ? 'true':'false'); });
+        clearAdminForm();
+        updateAdminFormVisibility();
+        renderAdminList();
+        exportCurrentContent();
+      });
+    });
+    const form = document.getElementById('adminForm');
+    if (form) form.addEventListener('submit', handleAdminSubmit);
+    const cancel = document.getElementById('adminCancelBtn');
+    if (cancel) cancel.addEventListener('click', () => { clearAdminForm(); });
+    const exportBtn = document.getElementById('btnExportContent');
+    if (exportBtn) exportBtn.addEventListener('click', () => { exportCurrentContent(); showToast('Contenido listo para copiar'); });
+    const copyBtn = document.getElementById('btnCopyExport');
+    if (copyBtn) copyBtn.addEventListener('click', async () => {
+      const out = document.getElementById('exportOutput');
+      if (!out) return;
+      try { await navigator.clipboard.writeText(out.value); showToast('Copiado ♡'); }
+      catch(_) { out.select(); document.execCommand('copy'); showToast('Copiado ♡'); }
+    });
+    const resetBtn = document.getElementById('btnResetLocal');
+    if (resetBtn) resetBtn.addEventListener('click', () => {
+      if (!confirm('Esto borrará los cambios guardados en este navegador y volverá al contenido original de los archivos. ¿Continuar?')) return;
+      localStorage.removeItem(CONTENT_KEY);
+      CONTENT.poemas = cloneArr(DEFAULT_CONTENT.poemas);
+      CONTENT.dedicatorias = cloneArr(DEFAULT_CONTENT.dedicatorias);
+      CONTENT.recuerdos = cloneArr(DEFAULT_CONTENT.recuerdos);
+      CONTENT.historia = cloneArr(DEFAULT_CONTENT.historia);
+      CONTENT.sorpresas = cloneArr(DEFAULT_CONTENT.sorpresas);
+      POEMS = CONTENT.poemas; DEDICATIONS = CONTENT.dedicatorias; MEMORIES = CONTENT.recuerdos; TIMELINE = CONTENT.historia; SURPRISES = CONTENT.sorpresas;
+      clearAdminForm();
+      renderAllContent();
+      showToast('Cambios locales borrados');
+    });
+    document.addEventListener('click', (e) => {
+      const edit = e.target.closest('[data-admin-edit]');
+      if (edit) { const idx = Number(edit.getAttribute('data-admin-edit')); const item = getAdminList()[idx]; if (item) fillAdminForm(item); return; }
+      const del = e.target.closest('[data-admin-del]');
+      if (del) { const idx = Number(del.getAttribute('data-admin-del')); const arr = getAdminList(); if (idx>=0 && arr[idx]) { if(!confirm('¿Eliminar este elemento?')) return; arr.splice(idx,1); setAdminList(arr); saveLocalContent(); renderAllContent(); showToast('Eliminado'); } return; }
+      const openAdmin = e.target.closest('#btnOpenAdmin');
+      if (openAdmin) { navigate('gestionar'); }
+    });
+    updateAdminFormVisibility();
+    renderAdminList();
+  }
   // ---------- Eventos ----------
   function bindEvents() {
     // Compartir / invitar
@@ -631,6 +838,7 @@
     renderSurprises();
     renderFavorites();
     bindEvents();
+    bindAdmin();
     handleRoute();
   }
 
