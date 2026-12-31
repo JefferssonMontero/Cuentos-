@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Ikigai ♡ - Lógica de la página
  * - Navegación entre secciones (solo lectura)
  * - Render de poemas, dedicatorias, recuerdos, historia y sorpresas
@@ -110,6 +110,44 @@
     setupMusic();
   }
 
+  // ---------- Compartir / Invitar ----------
+  function showToast(msg) {
+    const el = document.getElementById('shareToast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => el.classList.remove('show'), 2400);
+  }
+
+  async function shareSite() {
+    const shareData = {
+      title: (window.SITE_SETTINGS && window.SITE_SETTINGS.siteName) || 'Ikigai ♡',
+      text: 'Te hice un rinconcito para ti ♡',
+      url: window.location.href
+    };
+    if (navigator.share) {
+      try { await navigator.share(shareData); return; }
+      catch (e) { if (e && e.name === 'AbortError') return; }
+    }
+    const url = window.location.href;
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast('Enlace copiado ♡');
+      return;
+    } catch (_) {
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      ta.setAttribute('readonly','');
+      ta.style.position = 'absolute';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('Enlace copiado ♡'); }
+      catch (_) { window.prompt('Copia este enlace:', url); }
+      document.body.removeChild(ta);
+    }
+  }
   // ---------- Música (opcional) ----------
   function setupMusic() {
     const btn = $("btnMusic");
@@ -512,8 +550,12 @@
   }
   // ---------- Eventos ----------
   function bindEvents() {
+    // Compartir / invitar
+    const btnShare = document.getElementById('btnShare');
+    if (btnShare) btnShare.addEventListener('click', shareSite);
+
     // Entrar
-    const btnEnter = $("btnEnter");
+    const btnEnter = document.getElementById('btnEnter');
     if (btnEnter) {
       btnEnter.addEventListener("click", () => {
         navigate("poemas", { pushHash: true, scroll: true });

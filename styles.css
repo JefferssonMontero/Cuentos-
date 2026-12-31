@@ -1196,3 +1196,9 @@ ul { margin: 0; padding: 0; list-style: none; }
   .main { padding-bottom: 28px; }
   .footer { padding-bottom: 24px; }
 }
+
+/* Share button + toast */
+.share-btn { color: var(--pink-dark); }
+.share-toast { position: fixed; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(10px); background: rgba(48,35,43,0.92); color: #fff; padding: 12px 18px; border-radius: 999px; font-size: 0.86rem; font-weight: 700; box-shadow: 0 10px 24px rgba(0,0,0,0.18); z-index: 80; opacity: 0; pointer-events: none; transition: opacity 220ms ease, transform 220ms ease; max-width: min(560px, calc(100vw - 40px)); text-align: center; line-height: 1.4; }
+.share-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+@media (min-width: 1024px) { .share-toast { bottom: 28px; } }

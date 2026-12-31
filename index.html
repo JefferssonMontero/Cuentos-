@@ -58,6 +58,9 @@
         <span class="brand-mini">Ik<span class="brand-heart" aria-hidden="true">♡</span>gai</span>
       </button>
       <div class="topbar-right">
+        <button id="btnShare" class="icon-btn share-btn" type="button" aria-label="Compartir enlace" title="Compartir">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 16V4m0 0 4 4m-4-4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
         <button id="btnMusic" class="icon-btn music-btn" type="button" aria-label="Reproducir música" aria-pressed="false" title="Música" hidden>
           <svg class="ico ico-music-off" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18V5l10-2v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="16" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 4l16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
           <svg class="ico ico-music-on" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18V5l10-2v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="16" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 8c1.5 1.5 1.5 4 0 5.5M22.5 5.5c3 3 3 7.5 0 10.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -289,6 +292,8 @@
 
   <!-- Audio (opcional, se activa solo si settings.musicSrc tiene valor) -->
   <audio id="bgMusic" preload="none" loop></audio>
+
+  <div id="shareToast" class="share-toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <!-- Datos (editables por el propietario) -->
   <script src="content/settings.js"></script>
