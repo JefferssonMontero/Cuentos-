@@ -89,9 +89,9 @@
     avisar("Abriendo nuestro pequeño universo…");
     try {
       const s = await llamar("entrar", { llave });
-      const { data } = revisar(await nube.auth.setSession(s));
+      const { session } = revisar(await nube.auth.setSession(s));
       avisar("");
-      return data.session;
+      return session;
     } catch (e) {
       $("fAcceso").hidden = false;
       throw e;
