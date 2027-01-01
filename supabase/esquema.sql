@@ -146,3 +146,11 @@ grant select, insert, delete on public.favoritos to authenticated;
 grant update (activo), delete on public.telefonos to authenticated;
 grant select, insert, update, delete on public.perfiles, public.poemas, public.fotos, public.momentos, public.ajustes, public.favoritos, public.telefonos, public.envios to service_role;
 -- Los códigos de acceso se insertan aparte en privado.codigos (solo su huella sha256).
+
+-- Enlace privado de la lectora (solo se guarda la huella sha256 de la llave)
+create table public.enlaces (hash text primary key, creado timestamptz not null default now());
+alter table public.enlaces enable row level security;
+revoke all on public.enlaces from anon, authenticated;
+grant select on public.enlaces to service_role;
+alter table public.perfiles drop constraint perfiles_rol_key;
+create unique index un_solo_admin on public.perfiles (rol) where rol = 'admin';

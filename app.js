@@ -81,12 +81,30 @@
   };
   $("btnSalir").onclick = async () => { await nube.auth.signOut(); location.reload(); };
 
+  // Enlace privado de ella (#para=...): entra sin correo ni contraseña
+  async function entrarConEnlace() {
+    const llave = new URLSearchParams(location.hash.slice(1)).get("para");
+    if (!llave) return null;
+    $("fAcceso").hidden = true;
+    avisar("Abriendo nuestro pequeño universo…");
+    try {
+      const s = await llamar("entrar", { llave });
+      const { data } = revisar(await nube.auth.setSession(s));
+      avisar("");
+      return data.session;
+    } catch (e) {
+      $("fAcceso").hidden = false;
+      throw e;
+    }
+  }
+
   async function entrar() {
-    const { data: { session } } = await nube.auth.getSession();
+    let { data: { session } } = await nube.auth.getSession();
+    if (!session) session = await entrarConEnlace();
     if (!session) return;
     perfil = revisar(await nube.from("perfiles").select().eq("user_id", session.user.id).maybeSingle());
     $("fAcceso").hidden = true;
-    $("btnSalir").hidden = false;
+    $("btnSalir").hidden = perfil?.rol === "lectora";
     if (!perfil) { $("fCodigo").hidden = false; return; }
     $("barra").hidden = $("nav").hidden = false;
     $("navPrivado").hidden = !esAdmin();
@@ -403,8 +421,9 @@
   // ---------- compartir y música (como antes) ----------
   $("btnCompartir").onclick = async () => {
     try {
-      if (navigator.share) await navigator.share({ title: "Ikigai ♡", url: location.href });
-      else { await navigator.clipboard.writeText(location.href); avisar("Enlace copiado ♡"); }
+      const limpio = location.origin + location.pathname; // nunca se comparte la llave privada
+      if (navigator.share) await navigator.share({ title: "Ikigai ♡", url: limpio });
+      else { await navigator.clipboard.writeText(limpio); avisar("Enlace copiado ♡"); }
     } catch (e) { if (e.name !== "AbortError") avisar("No se pudo compartir"); }
   };
   if (S.musicSrc) {

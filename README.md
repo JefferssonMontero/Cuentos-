@@ -6,6 +6,9 @@ Diario romántico privado: poemas, fotos y sorpresas. HTML, CSS y JavaScript con
 Hay solo dos: **admin** (quien escribe) y **lectora**. Cada persona crea su cuenta con correo y contraseña
 y la activa con su código de un solo uso. Los códigos no se guardan en este repositorio.
 
+La lectora no necesita correo: entra con un enlace privado (`#para=...`). Quien tenga ese enlace puede leer,
+así que no se publica. Para anularlo, borra la fila en `public.enlaces` y los perfiles `lectora`.
+
 ## Seguridad
 Los permisos se aplican en la base de datos (Row Level Security), no en la página. Las fotos están en un
 bucket privado y se ven con enlaces temporales. Los borradores solo los ve la cuenta admin.
