@@ -1,394 +1,77 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#FFC1D6">
-  <meta name="description" content="Ikigai ♡ — Un rincón romántico para guardar poemas, dedicatorias y recuerdos. Un regalo hecho con amor.">
+  <meta name="theme-color" content="#ffd3e2">
   <meta name="robots" content="noindex, nofollow">
-  <meta property="og:title" content="Ikigai ♡">
-  <meta property="og:description" content="Un pequeño mundo romántico para leer palabras hechas con cariño.">
-  <meta property="og:type" content="website">
   <title>Ikigai ♡</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito:wght@400;600;700;800&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
-  <!-- Fondo decorativo suave -->
-  <div class="bg-decor" aria-hidden="true">
-    <span class="floaty f1">♡</span>
-    <span class="floaty f2">✦</span>
-    <span class="floaty f3">♡</span>
-    <span class="floaty f4">✧</span>
-    <span class="floaty f5">♡</span>
-    <span class="floaty f6">✦</span>
-  </div>
+  <div class="adornos" aria-hidden="true"><span>🎀</span><span>♡</span><span>✿</span><span>✦</span><span>🎀</span><span>♡</span></div>
 
-  <!-- ==================== PORTADA / HERO ==================== -->
-  <section id="view-cover" class="cover view active" aria-label="Portada">
-    <div class="cover-inner">
-      <p class="cover-kicker">un pequeño regalo para ti</p>
-      <div class="cover-illust-wrap">
-        <div class="cover-glow" aria-hidden="true"></div>
-        <img src="assets/hero-illustration.svg" class="cover-illust" alt="Ilustración kawaii de un sobre con un corazón y un moño rosado" width="420" height="420" fetchpriority="high" decoding="async">
-      </div>
-      <p class="cover-brand" aria-label="Ikigai">
-        <span class="brand-word">Ik<span class="brand-heart" aria-hidden="true">♡</span>gai</span>
-      </p>
-      <h1 id="heroTitle" class="cover-title">Para ti, siempre ♡</h1>
-      <p id="heroSubtitle" class="cover-subtitle">Porque hay sentimientos que merecen convertirse en palabras…</p>
-      <button id="btnEnter" class="btn-primary" type="button">
-        <span>Entrar a mi mundo ♡</span>
-      </button>
-      <p class="cover-scroll-hint" aria-hidden="true">
-        <span class="hint-dot"></span>
-      </p>
+  <header id="barra" hidden>
+    <button type="button" class="marca" data-ir="inicio">Ik<i>♡</i>gai</button>
+    <div>
+      <button type="button" id="btnMusica" class="redondo" aria-label="Música" hidden>♫</button>
+      <button type="button" id="btnCompartir" class="redondo" aria-label="Compartir">↗</button>
+      <button type="button" id="btnSalir" class="redondo" aria-label="Cerrar sesión">⏻</button>
     </div>
-  </section>
+  </header>
 
-  <!-- ==================== APP (después de entrar) ==================== -->
-  <div id="app" class="app hidden" aria-hidden="true">
+  <main>
+    <section id="v-acceso" class="vista acceso">
+      <img src="assets/hero-illustration.svg" alt="Un sobre con un corazón y un lazo rosa" width="240" height="240">
+      <h1>Bienvenida a nuestro pequeño universo</h1>
+      <form id="fAcceso" class="tarjeta">
+        <label>Correo<input type="email" id="correo" autocomplete="email" required></label>
+        <label>Contraseña<input type="password" id="clave" autocomplete="current-password" minlength="8" required></label>
+        <button class="boton">Entrar ♡</button>
+        <button type="button" id="btnRegistro" class="enlace">Es mi primera vez: crear mi cuenta</button>
+      </form>
+      <form id="fCodigo" class="tarjeta" hidden>
+        <p>Escribe tu nombre y el código que te dieron.</p>
+        <label>Nombre<input id="nombre" maxlength="60" required></label>
+        <label>Código<input id="codigo" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX" required></label>
+        <button class="boton">Abrir la puerta ✿</button>
+      </form>
+    </section>
 
-    <!-- Barra superior -->
-    <header class="topbar">
-      <button class="brand-btn" id="btnHomeBrand" type="button" aria-label="Ir al inicio" title="Inicio">
-        <span class="brand-mini">Ik<span class="brand-heart" aria-hidden="true">♡</span>gai</span>
-      </button>
-      <div class="topbar-right">
-        <button id="btnShare" class="icon-btn share-btn" type="button" aria-label="Invitar" title="Invitar">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 16V4m0 0 4 4m-4-4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        </button>
-        <button id="btnMusic" class="icon-btn music-btn" type="button" aria-label="Reproducir música" aria-pressed="false" title="Música" hidden>
-          <svg class="ico ico-music-off" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18V5l10-2v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="16" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 4l16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          <svg class="ico ico-music-on" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18V5l10-2v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="16" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 8c1.5 1.5 1.5 4 0 5.5M22.5 5.5c3 3 3 7.5 0 10.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        </button>
-      </div>
-    </header>
+    <section id="v-inicio" class="vista" hidden></section>
+    <section id="v-poemas" class="vista" hidden>
+      <h2>Para ti, siempre</h2>
+      <input type="search" id="buscar" placeholder="Buscar un poema…" aria-label="Buscar poema">
+      <label class="check"><input type="checkbox" id="soloFav"> Solo mis favoritos ♡</label>
+      <div id="listaPoemas" class="lista"></div>
+    </section>
+    <section id="v-lectura" class="vista" hidden></section>
+    <section id="v-recuerdos" class="vista" hidden>
+      <h2>Nuestros recuerdos</h2>
+      <select id="album" aria-label="Álbum"></select>
+      <div id="galeria" class="galeria"></div>
+    </section>
+    <section id="v-sorpresas" class="vista" hidden></section>
+    <section id="v-privado" class="vista" hidden></section>
+  </main>
 
-    <!-- Contenido principal -->
-    <main class="main">
+  <nav id="nav" hidden aria-label="Secciones">
+    <button type="button" data-ir="inicio"><span>🏠</span>Inicio</button>
+    <button type="button" data-ir="poemas"><span>💌</span>Poemas</button>
+    <button type="button" data-ir="recuerdos"><span>📸</span>Recuerdos</button>
+    <button type="button" data-ir="sorpresas"><span>🎁</span>Sorpresas</button>
+    <button type="button" data-ir="privado" id="navPrivado" hidden><span>🔐</span>Mi espacio</button>
+  </nav>
 
-      <!-- INICIO -->
-      <section id="view-inicio" class="view" aria-label="Inicio">
-        <div class="page-hero">
-          <p class="eyebrow">bienvenida</p>
-          <h2 id="welcomeTitle" class="page-title">Bienvenida a mi rinconcito</h2>
-          <p id="welcomeText" class="page-lead">Este es un pequeño espacio hecho con cariño.</p>
-        </div>
+  <dialog id="visor"><button type="button" class="redondo cerrar" aria-label="Cerrar">×</button><img alt=""><div class="pie"></div></dialog>
+  <dialog id="dialogo"></dialog>
+  <p id="aviso" role="status" aria-live="polite"></p>
+  <audio id="musica" loop preload="none"></audio>
 
-        <div class="home-grid">
-          <button class="home-card" data-goto="poemas" type="button">
-            <span class="home-card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H20v14H6.5A2.5 2.5 0 0 0 4 20.5z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 6.5v14A2.5 2.5 0 0 1 6.5 18H20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-            </span>
-            <span class="home-card-body">
-              <span class="home-card-title">Mis poemas</span>
-              <span class="home-card-desc">Palabras escritas desde el corazón</span>
-            </span>
-            <span class="home-card-arrow" aria-hidden="true">›</span>
-          </button>
-
-          <button class="home-card" data-goto="dedicatorias" type="button">
-            <span class="home-card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.5-7.5-10.2A4.8 4.8 0 0 1 9.3 6c1.5 0 2.9.7 3.7 1.9.8-1.2 2.2-1.9 3.7-1.9a4.8 4.8 0 0 1 4.8 4.8C21.5 16.5 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-            </span>
-            <span class="home-card-body">
-              <span class="home-card-title">Dedicatorias</span>
-              <span class="home-card-desc">Mensajitos cortos para ti</span>
-            </span>
-            <span class="home-card-arrow" aria-hidden="true">›</span>
-          </button>
-
-          <button class="home-card" data-goto="recuerdos" type="button">
-            <span class="home-card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M4 7h4l1.5-2h5L16 7h4v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="13" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-            </span>
-            <span class="home-card-body">
-              <span class="home-card-title">Nuestros recuerdos</span>
-              <span class="home-card-desc">Momentos que quiero guardar</span>
-            </span>
-            <span class="home-card-arrow" aria-hidden="true">›</span>
-          </button>
-
-          <button class="home-card" data-goto="historia" type="button">
-            <span class="home-card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M6 4v16M6 8h4M6 12h3M6 16h4M14 6l4 2-4 2V6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-            </span>
-            <span class="home-card-body">
-              <span class="home-card-title">Nuestra historia</span>
-              <span class="home-card-desc">Un caminito de momentos importantes</span>
-            </span>
-            <span class="home-card-arrow" aria-hidden="true">›</span>
-          </button>
-
-          <button class="home-card" data-goto="sorpresa" type="button">
-            <span class="home-card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8M2 8h20v4H2zM12 22V8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 8c-1.5 0-5-.5-5-3S9.5 2 12 5c2.5-3 5-2 5 0s-3.5 3-5 3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-            </span>
-            <span class="home-card-body">
-              <span class="home-card-title">Una sorpresa para ti</span>
-              <span class="home-card-desc">Pequeños detalles escondidos</span>
-            </span>
-            <span class="home-card-arrow" aria-hidden="true">›</span>
-          </button>
-        </div>
-
-        <div class="home-note card-soft">
-          <span class="note-decor" aria-hidden="true">♡</span>
-          <p>Hecho con mucho cariño, para que puedas volver aquí cuando quieras.</p>
-        </div>
-      </section>
-      <!-- POEMAS (lista) -->
-      <section id="view-poemas" class="view" aria-label="Mis poemas">
-        <div class="section-head">
-          <p class="eyebrow">palabras para ti</p>
-          <h2 class="page-title">Mis poemas</h2>
-          <p class="page-lead">Cada palabra aquí guarda un pedacito de lo que siento.</p>
-        </div>
-        <div class="filters" aria-label="Filtrar poemas">
-          <label class="filter-label" for="poemFilter">Categoría</label>
-          <div class="select-wrap">
-            <select id="poemFilter" class="select">
-              <option value="all">Todos</option>
-            </select>
-          </div>
-        </div>
-        <div id="poemsList" class="poems-grid" aria-live="polite"></div>
-        <p id="poemsEmpty" class="empty-state" hidden>No hay poemas en esta categoría todavía.</p>
-      </section>
-
-      <!-- LECTURA DE POEMA -->
-      <section id="view-poema" class="view view-reading" aria-label="Lectura de poema">
-        <div class="reading-top">
-          <button id="btnBackPoems" class="btn-back" type="button">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 19l-7-7 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Volver</span>
-          </button>
-          <button id="btnFavPoem" class="fav-btn" type="button" aria-pressed="false" aria-label="Marcar como favorito">
-            <svg class="ico-heart" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path class="heart-outline" d="M12 21s-7.5-4.5-7.5-10.2A4.8 4.8 0 0 1 9.3 6c1.5 0 2.9.7 3.7 1.9.8-1.2 2.2-1.9 3.7-1.9a4.8 4.8 0 0 1 4.8 4.8C21.5 16.5 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.6"/>
-              <path class="heart-fill" d="M12 21s-7.5-4.5-7.5-10.2A4.8 4.8 0 0 1 9.3 6c1.5 0 2.9.7 3.7 1.9.8-1.2 2.2-1.9 3.7-1.9a4.8 4.8 0 0 1 4.8 4.8C21.5 16.5 12 21 12 21z" fill="currentColor"/>
-            </svg>
-            <span class="fav-btn-text">Favorito</span>
-          </button>
-        </div>
-
-        <article class="letter" aria-live="polite">
-          <div class="letter-decor letter-decor-tl" aria-hidden="true">✦</div>
-          <div class="letter-decor letter-decor-br" aria-hidden="true">♡</div>
-          <p id="poemCategory" class="letter-category"></p>
-          <h2 id="poemTitle" class="letter-title"></h2>
-          <p id="poemDate" class="letter-date"></p>
-          <div class="letter-divider" aria-hidden="true">
-            <span></span><i>♡</i><span></span>
-          </div>
-          <div id="poemBody" class="letter-body"></div>
-          <div class="letter-footer" aria-hidden="true">
-            <span>✧</span><span>♡</span><span>✧</span>
-          </div>
-        </article>
-      </section>
-
-      <!-- DEDICATORIAS -->
-      <section id="view-dedicatorias" class="view" aria-label="Dedicatorias">
-        <div class="section-head">
-          <p class="eyebrow">pequeños mensajes</p>
-          <h2 class="page-title">Dedicatorias</h2>
-          <p class="page-lead">Mensajitos cortos, pero llenos de cariño.</p>
-        </div>
-        <div id="dedicationsList" class="dedications-list"></div>
-      </section>
-
-      <!-- RECUERDOS -->
-      <section id="view-recuerdos" class="view" aria-label="Nuestros recuerdos">
-        <div class="section-head">
-          <p class="eyebrow">momentos bonitos</p>
-          <h2 class="page-title">Nuestros recuerdos</h2>
-          <p class="page-lead">Fotografías y momentos que quiero atesorar.</p>
-        </div>
-        <div id="memoriesList" class="memories-grid"></div>
-      </section>
-
-      <!-- HISTORIA / TIMELINE -->
-      <section id="view-historia" class="view" aria-label="Nuestra historia">
-        <div class="section-head">
-          <p class="eyebrow">nuestro caminito</p>
-          <h2 class="page-title">Nuestra historia</h2>
-          <p class="page-lead">Pequeños momentos que forman algo grande.</p>
-        </div>
-        <div id="timelineList" class="timeline"></div>
-      </section>
-
-      <!-- FAVORITOS -->
-      <section id="view-favoritos" class="view" aria-label="Favoritos">
-        <div class="section-head">
-          <p class="eyebrow">los que más te gustan</p>
-          <h2 class="page-title">Favoritos</h2>
-          <p class="page-lead">Aquí se guardan los poemas que marcaste con un corazoncito.</p>
-        </div>
-        <div id="favoritesList" class="poems-grid"></div>
-        <div id="favoritesEmpty" class="empty-state" hidden>
-          <span class="empty-icon" aria-hidden="true">♡</span>
-          <p>Aún no tienes favoritos.</p>
-          <p class="empty-hint">Cuando leas un poema, toca “Favorito” para guardarlo aquí.</p>
-          <button class="btn-secondary" type="button" data-goto="poemas">Ver poemas</button>
-        </div>
-      </section>
-
-      <!-- SORPRESA -->
-      <section id="view-sorpresa" class="view" aria-label="Una sorpresa para ti">
-        <div class="section-head">
-          <p class="eyebrow">solo para ti</p>
-          <h2 class="page-title">Una sorpresa para ti</h2>
-          <p id="surpriseIntro" class="page-lead">Hay pequeñas sorpresas guardadas con mucho cariño.</p>
-        </div>
-        <div class="surprise-hero card-soft">
-          <div class="surprise-hero-decor" aria-hidden="true">
-            <span>✦</span><span class="big-heart">♡</span><span>✦</span>
-          </div>
-          <p class="surprise-hero-text">Toca cada tarjetita para descubrir un mensajito.</p>
-        </div>
-        <div id="surprisesList" class="surprises-grid"></div>
-      </section>
-
-      <!-- GESTIONAR (solo propietario, acceso discreto) -->
-      <section id="view-gestionar" class="view" aria-label="Gestionar contenido">
-        <div class="section-head">
-          <p class="eyebrow">solo para mí</p>
-          <h2 class="page-title">Gestionar contenido</h2>
-          <p class="page-lead">Aquí puedes escribir y guardar nuevos poemas, dedicatorias, recuerdos, momentos y sorpresas. Esto se guarda en este dispositivo/navegador (no es público para quien solo visita el enlace, a menos que compartas este mismo dispositivo).</p>
-        </div>
-
-        <div class="admin-note card-soft">
-          <span class="note-decor" aria-hidden="true">♡</span>
-          <p><strong>Importante:</strong> lo que guardes aquí se queda en este navegador. Para que quede fijo en la web publicada (GitHub Pages), usa “Exportar contenido” y reemplaza los archivos en <code>content/</code>. Este panel no es visible en el menú.</p>
-        </div>
-
-                <div class="sync-box card-soft" id="syncBox">
-          <p class="sync-title"><strong>Sincronización</strong> <span id="syncStatus" class="sync-status">local</span></p>
-          <p class="sync-text">Para que lo que guardes se vea en todos los dispositivos, configura Supabase en <code>content/settings.js</code> y pon aquí tu PIN de propietario (solo tú).</p>
-          <div class="sync-row">
-            <input id="ownerPinInput" class="input" type="password" placeholder="PIN de propietario (solo en tu dispositivo)" autocomplete="off">
-            <button type="button" class="btn-secondary btn-small" id="btnSavePin">Guardar PIN</button>
-          </div>
-        </div>
-
-        <div class="admin-tabs" role="tablist" aria-label="Tipo de contenido">
-          <button class="admin-tab active" data-admin-tab="inicio" type="button" role="tab" aria-selected="true">Inicio</button>
-          <button class="admin-tab" data-admin-tab="poemas" type="button" role="tab" aria-selected="false">Poemas</button>
-          <button class="admin-tab" data-admin-tab="dedicatorias" type="button" role="tab" aria-selected="false">Dedicatorias</button>
-          <button class="admin-tab" data-admin-tab="recuerdos" type="button" role="tab" aria-selected="false">Recuerdos</button>
-          <button class="admin-tab" data-admin-tab="historia" type="button" role="tab" aria-selected="false">Historia</button>
-          <button class="admin-tab" data-admin-tab="sorpresas" type="button" role="tab" aria-selected="false">Sorpresas</button>
-        </div>
-
-        <div class="admin-panel">
-          <form id="adminForm" class="admin-form" autocomplete="off">
-            <input type="hidden" id="adminEditId">
-            <div class="admin-grid">
-              <label class="field" id="field-title">
-                <span>Título</span>
-                <input id="adminTitle" class="input" type="text" placeholder="Título">
-              </label>
-              <label class="field" id="field-date">
-                <span>Fecha</span>
-                <input id="adminDate" class="input" type="date">
-              </label>
-              <label class="field" id="field-category">
-                <span>Categoría</span>
-                <input id="adminCategory" class="input" type="text" placeholder="Ej: Amor, Gratitud...">
-              </label>
-              <label class="field field-full" id="field-image">
-                <span>Imagen (opcional, ruta en assets/)</span>
-                <input id="adminImage" class="input" type="text" placeholder="Ej: assets/recuerdo-1.jpg">
-              </label>
-              <label class="field field-full" id="field-text">
-                <span id="adminTextLabel">Texto</span>
-                <textarea id="adminText" class="input textarea" rows="7" placeholder="Escribe aquí..."></textarea>
-              </label>
-            </div>
-            <div class="admin-actions">
-              <button type="submit" class="btn-primary btn-small" id="adminSaveBtn"><span>Guardar</span></button>
-              <button type="button" class="btn-secondary btn-small" id="adminCancelBtn" hidden>Cancelar edición</button>
-            </div>
-          </form>
-        </div>
-
-        <div class="admin-list-wrap">
-          <div class="admin-list-head">
-            <h3 class="admin-list-title">Guardados</h3>
-            <div class="admin-list-tools">
-              <button type="button" class="btn-secondary btn-small" id="btnExportContent">Exportar contenido</button>
-              <button type="button" class="btn-secondary btn-small danger-soft" id="btnResetLocal">Borrar cambios locales</button>
-            </div>
-          </div>
-          <p class="admin-list-hint" id="adminListHint">Los elementos que agregues aparecerán aquí.</p>
-          <div id="adminItemsList" class="admin-items"></div>
-        </div>
-
-        <details class="admin-export" id="exportBox">
-          <summary>Ver contenido exportado (para pegar en /content)</summary>
-          <p class="admin-export-help">Copia el bloque del archivo que corresponda y pégalo en <code>content/</code> para que quede publicado en la web.</p>
-          <div class="export-block">
-            <div class="export-block-head"><strong id="exportFileName">poems.js</strong><button type="button" class="btn-secondary btn-small" id="btnCopyExport">Copiar</button></div>
-            <textarea id="exportOutput" class="input textarea export-output" rows="10" readonly></textarea>
-          </div>
-        </details>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <p class="footer-brand">Ik<span class="brand-heart" aria-hidden="true">♡</span>gai</p>
-      <p id="footerNote" class="footer-note">Hecho con amor, para ti ♡</p>
-      <p class="footer-admin"><button type="button" class="footer-admin-link" id="btnOpenAdmin">Gestionar contenido</button></p>
-    </footer>
-
-    <!-- Navegación inferior (móvil) -->
-    <nav class="bottom-nav" aria-label="Navegación principal">
-      <button class="nav-btn" data-view="inicio" type="button" aria-label="Inicio" aria-current="page">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-        <span>Inicio</span>
-      </button>
-      <button class="nav-btn" data-view="poemas" type="button" aria-label="Poemas">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H20v14H6.5A2.5 2.5 0 0 0 4 20.5z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 6.5v14A2.5 2.5 0 0 1 6.5 18H20" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
-        <span>Poemas</span>
-      </button>
-      <button class="nav-btn" data-view="dedicatorias" type="button" aria-label="Dedicatorias">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-7.5-4.5-7.5-10.2A4.8 4.8 0 0 1 9.3 6c1.5 0 2.9.7 3.7 1.9.8-1.2 2.2-1.9 3.7-1.9a4.8 4.8 0 0 1 4.8 4.8C21.5 16.5 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
-        <span>Dedicatorias</span>
-      </button>
-      <button class="nav-btn" data-view="recuerdos" type="button" aria-label="Recuerdos">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h4l1.5-2h5L16 7h4v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="13" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
-        <span>Recuerdos</span>
-      </button>
-      <button class="nav-btn" data-view="historia" type="button" aria-label="Historia">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4v16M6 8h4M6 12h3M6 16h4M14 6l4 2-4 2V6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-        <span>Historia</span>
-      </button>
-      <button class="nav-btn" data-view="favoritos" type="button" aria-label="Favoritos">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4.5l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5L7.2 19.4l.9-5.4-3.9-3.8 5.4-.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-        <span>Favoritos</span>
-      </button>
-    </nav>
-  </div>
-
-  <!-- Audio (opcional, se activa solo si settings.musicSrc tiene valor) -->
-  <audio id="bgMusic" preload="none" loop></audio>
-
-  <div id="shareToast" class="share-toast" role="status" aria-live="polite" aria-atomic="true"></div>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-  <!-- Datos (editables por el propietario) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
   <script src="content/settings.js"></script>
-  <script src="content/poems.js"></script>
-  <script src="content/dedications.js"></script>
-  <script src="content/memories.js"></script>
-  <script src="content/timeline.js"></script>
-  <script src="content/surprises.js"></script>
-  <!-- Lógica de la app -->
-  <script src="app.js"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
